@@ -7,18 +7,17 @@ It allows a compliant TR-ESOR system to be used with a webservice client accordi
 
 In order to build the web application, at least the following software is needed:
 
-* Apache Maven ≥ 3.6.0
-* Java JDK ≥ 11
+* Java JDK ≥ 25
 
 Alternatively the Software can be run in a docker container or with docker-compose as described in Section [Docker](#docker).
 
 # Build/Run Instructions
 
-The source code is structured as two maven modules, one for the schema transformation into Java model classes (wsdl) and one quarkus-based webservice.
+The source code is structured as two gradle modules, one for the schema transformation into Java model classes (wsdl) and one quarkus-based webservice.
 
 In order to build the software, the following statements must be executed:
 ```
-$ mvn clean install
+$ ./gradlew assemble
 ```
 ## Quarkus
 
@@ -26,7 +25,7 @@ $ mvn clean install
 
 It is possible to start the service in development mode by
 ```
-$ mvn clean compile quarkus:dev -Dquarkus.http.port=<PORT>
+$ ./gradlew :service:quarkusDev -Dquarkus.http.port=<PORT>
 ```
 which will start the service listening on the specified port.
 
@@ -36,12 +35,12 @@ It is also possible to start the service as an executable java archive.
 
 First run
 ```
-$ mvn clean install
+$ ./gradlew :service:assemble
 ```
 
-after that from the service folder the archive can be executed with:
+after that the archive can be executed with:
 ```
-$ java -jar target/quarkus-app/quarkus-run.jar
+$ java -jar service/build/quarkus-app/quarkus-run.jar
 ```
 
 ## Docker-compose
@@ -66,7 +65,7 @@ $ docker-compose up
 In case it is desirable to build the docker container yourself, the `docker-compose.dev.yml` file can be added to the executing command.
 When doing so, first build the docker image by
 ```
-$ mvn install -Pdocker
+$ ./gradlew :service:assemble -Dquarkus.container-image.build=true
 ```
 
 The docker service can then be started with:
@@ -92,7 +91,7 @@ The values set there will override those being defined in the bundled `applicati
 Alternatively one can adjust the `docker-compose.yml` and adjust the path of `quarkus.config.location` to load alternative properties-files
 while using docker.
 
-In standalone mode one can overrite settings with an `application.properties` file existing in `service/config` which will overwrite settings defined in the bundled file.
+In standalone mode one can override settings with an `application.properties` file existing in `service/config` which will overwrite settings defined in the bundled file.
 
 For additional information see https://quarkus.io/guides/config-reference
 
@@ -110,7 +109,7 @@ The following configuration options can or have to be set and adjusted within th
   Path to the wsdl of the public Preservation endpoint.
 
 * `tresor.trans.endpoint.schema-validation-enabled`
- 
+
   Allows to configure schema validation. The following values are possible:
     - IN: Validation active for incoming requests
     - OUT: Validation active for outgoing requests
@@ -119,27 +118,27 @@ The following configuration options can or have to be set and adjusted within th
     - TRUE: Same as BOTH
     - FALSE: Same as NONE
 
-  Defaults to NONE. 
+  Defaults to NONE.
 
 * `tresor.trans.endpoint.mtom-enabled`
-  
-  Enables MTOM for the PreservationService endpoint. 
+
+  Enables MTOM for the PreservationService endpoint.
 
   Default is disabled.
 
 
-## S4 client 
+## S4 client
 
 * `quarkus.cxf.client.s4Client.client-endpoint-url`
 
   The URL of the S4 service which is masqueraded as PreservationService by the tresor-transformator.
 
 * `quarkus.cxf.client.s4Client.soap-binding`
-  
-  This allows to configure the soap-binding for messages between transformator and S4 service.
-  It allows to switch the usage of MTOM by choosing one of: 
 
-    - http://www.w3.org/2003/05/soap/bindings/HTTP/?mtom=true 
+  This allows to configure the soap-binding for messages between transformator and S4 service.
+  It allows to switch the usage of MTOM by choosing one of:
+
+    - http://www.w3.org/2003/05/soap/bindings/HTTP/?mtom=true
     - http://www.w3.org/2003/05/soap/bindings/HTTP/
 
   Default is:  http://www.w3.org/2003/05/soap/bindings/HTTP/

@@ -1,7 +1,7 @@
 version: '3'
 services:
   transformator:
-    image: public.docker.ecsec.de/tresor/transformator:latest
+    image: ghcr.io/de-bund-bsi-tr-esor/transformator:latest
     ports:
       - "8080:8080"
     volumes:

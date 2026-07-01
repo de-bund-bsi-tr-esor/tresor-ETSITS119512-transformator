@@ -1,6 +1,6 @@
 version: '3'
 services:
   transformator:
-    image: tresor/transformator:latest
+    image: localhost/de-bund-bsi-tr-esor/transformator:latest-dev
     environment:
       - quarkus.config.locations=file:///config/mock.properties

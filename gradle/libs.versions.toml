@@ -1,0 +1,147 @@
+[versions]
+quarkus = "3.33.2.1"
+
+# used in build scripts, don't remove
+java-toolchain = "25"
+java-target = "25"
+
+kotlin = "2.4.0"
+kotlin-coroutines = "1.10.2"
+kotlin-time = "0.8.0"
+
+kotlin-logging = "8.0.+"
+ktlint-plugin = "14.2.0"
+ktlint = "1.8.0"
+kotlin-lint-reporter = "2.0.1"
+kover = "0.9.8"
+jib = "3.5.+"
+jandex = "2.3.0"
+
+gradle-versions = "0.54.+"
+license = "4.0.+"
+
+threeten-jaxb = "2.2.0"
+jackson-jaxb = "2.21.0"
+jackson-kotlin = "2.21.0"
+
+mockito = "5.21.+"
+mockito-kotlin = "6.2.+"
+mockito-inline = "5.2.0"
+wiremock = "3.13.+"
+kotest = "6.1.11"
+
+serenity = "5.1.0"
+
+junit = "6.0.+"
+logback = "1.5.+"
+
+
+[libraries]
+kotlin-logging = { module = "io.github.oshai:kotlin-logging", version.ref = "kotlin-logging" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+kotlin-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlin-coroutines" }
+kotlin-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlin-coroutines" }
+kotlin-time = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlin-time" }
+kotlin-lint-reporter = { module = "io.github.tobi2k:ktlint-gitlab-reporter", version.ref = "kotlin-lint-reporter" }
+
+jackson-jaxb-annotations = { module = "com.fasterxml.jackson.module:jackson-module-jakarta-xmlbind-annotations", version.ref = "jackson-jaxb" }
+jackson-kotlin = { module = "com.fasterxml.jackson.module:jackson-module-kotlin", version.ref = "jackson-kotlin" }
+jackson-jdk8-module = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jdk8", version.ref = "jackson-kotlin" }
+
+# cxf
+quarkiverse-cxf = { module = "io.quarkiverse.cxf:quarkus-cxf" }
+quarkiverse-cxf-security = { module = "io.quarkiverse.cxf:quarkus-cxf-rt-ws-security" }
+quarkiverse-cxf-jaxb-plugins = { module = "io.quarkiverse.cxf:quarkus-cxf-jaxb-plugins" }
+quarkiverse-cxf-xjc-plugins = { module = "io.quarkiverse.cxf:quarkus-cxf-xjc-plugins" }
+jaxb-adapter-threeten = { module = "io.github.threeten-jaxb:threeten-jaxb-core", version.ref = "threeten-jaxb" }
+
+# basics
+quarkus-bom = { module = "io.quarkus.platform:quarkus-bom", version.ref = "quarkus" }
+quarkus-cxf-bom = { module = "io.quarkus.platform:quarkus-cxf-bom", version.ref = "quarkus" }
+quarkus-kotlin = { module = "io.quarkus:quarkus-kotlin" }
+quarkus-arc = { module = "io.quarkus:quarkus-arc" }
+quarkus-health = { module = "io.quarkus:quarkus-smallrye-health" }
+quarkus-faulttolerance = { module = "io.quarkus:quarkus-smallrye-fault-tolerance" }
+quarkus-micrometer = { module = "io.quarkus:quarkus-micrometer" }
+quarkus-prometheus = { module = "io.quarkus:quarkus-micrometer-registry-prometheus" }
+quarkus-openapi = { module = "io.quarkus:quarkus-smallrye-openapi" }
+
+# build
+quarkus-jib = { module = "io.quarkus:quarkus-container-image-jib" }
+quarkus-kubernetes = { module = "io.quarkus:quarkus-kubernetes" }
+
+# test
+wiremock = { module = "org.wiremock:wiremock", version.ref = "wiremock" }
+quarkus-junit = { module = "io.quarkus:quarkus-junit5" }
+quarkus-mockito = { module = "io.quarkus:quarkus-junit5-mockito" }
+mockito-kotlin = { module = "org.mockito.kotlin:mockito-kotlin", version.ref = "mockito-kotlin" }
+mockito-inline = { module = "org.mockito:mockito-inline", version.ref = "mockito-inline" }
+mockito-jupiter = { module = "org.mockito:mockito-junit-jupiter", version.ref = "mockito" }
+quarkus-jacoco = { module = "io.quarkus:quarkus-jacoco" }
+restassured = { module = "io.rest-assured:rest-assured" }
+restassuredKotlin = { module = "io.rest-assured:kotlin-extensions" }
+
+serenity-core = { module = "net.serenity-bdd:serenity-core", version.ref = "serenity" }
+serenity-junit5 = { module = "net.serenity-bdd:serenity-junit5", version.ref = "serenity" }
+serenity-screenplay = { module = "net.serenity-bdd:serenity-screenplay", version.ref = "serenity" }
+serenity-screenplay-webdriver = { module = "net.serenity-bdd:serenity-screenplay-webdriver", version.ref = "serenity" }
+serenity-ensure = { module = "net.serenity-bdd:serenity-ensure", version.ref = "serenity" }
+junit-params = { group = "org.junit.jupiter", name = "junit-jupiter-params", version.ref = "junit" }
+
+kotest-assertions-core = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
+kotest-assertions-arrow = { module = "io.kotest:kotest-assertions-arrow", version.ref = "kotest" }
+kotest-assertions-json = { module = "io.kotest:kotest-assertions-json", version.ref = "kotest" }
+kotest-assertions-ktor = { module = "io.kotest:kotest-assertions-ktor", version.ref = "kotest" }
+kotest-assertions-kotlinx-time = { module = "io.kotest:kotest-assertions-kotlinx-time", version.ref = "kotest" }
+
+# webstack
+quarkus-jackson = { module = "io.quarkus:quarkus-jackson" }
+quarkus-jsonb = { module = "io.quarkus:quarkus-jsonb" }
+quarkus-rest-jackson = { module = "io.quarkus:quarkus-rest-jackson" }
+quarkus-rest-jaxb = { module = "io.quarkus:quarkus-rest-jaxb" }
+quarkus-rest-kotlin-serialization = { module = "io.quarkus:quarkus-rest-kotlin-serialization" }
+quarkus-restclient = { module = "io.quarkus:quarkus-rest-client" }
+quarkus-restclient-jackson = { module = "io.quarkus:quarkus-rest-client-jackson" }
+quarkus-restclient-jaxb = { module = "io.quarkus:quarkus-rest-client-jaxb" }
+quarkus-qute = { module = "io.quarkus:quarkus-qute" }
+quarkus-context-propagation = { module = "io.quarkus:quarkus-smallrye-context-propagation" }
+
+# quarkus utils
+quarkus-jwt = { module = "io.quarkus:quarkus-smallrye-jwt" }
+quarkus-jwt-build = { module = "io.quarkus:quarkus-smallrye-jwt-build" }
+quarkus-cache = { module = "io.quarkus:quarkus-cache" }
+quarkus-quartz = { module = "io.quarkus:quarkus-quartz" }
+quarkus-scheduler = { module = "io.quarkus:quarkus-scheduler" }
+quarkus-hibernateValidator = { module = "io.quarkus:quarkus-hibernate-validator" }
+quarkus-security = { module = "io.quarkus:quarkus-security" }
+
+
+logback-classic = { group = "ch.qos.logback", name = "logback-classic", version.ref = "logback" }
+
+
+[bundles]
+
+test-jvm-kotlin = ["junit-params", "logback-classic"]
+
+testBasics = ["kotlin-test"]
+serenity = ["serenity-core", "serenity-junit5", "serenity-screenplay", "serenity-screenplay-webdriver", "serenity-ensure"]
+quarkusBasics = ["quarkus-kotlin", "kotlin-logging", "quarkus-arc", "quarkus-health", "quarkus-faulttolerance", "quarkus-openapi"]
+quarkusBuild = ["quarkus-jib", "quarkus-kubernetes"]
+quarkusTest = ["kotlin-test", "restassured", "restassuredKotlin", "wiremock", "quarkus-junit", "quarkus-mockito", "mockito-kotlin", "quarkus-jacoco"]
+
+
+[plugins]
+kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint-plugin" }
+kotlinAllOpen = { id = "org.jetbrains.kotlin.plugin.allopen", version.ref = "kotlin" }
+
+gradleVersions = { id = "com.github.ben-manes.versions", version.ref = "gradle-versions" }
+license = { id = "dev.yumi.gradle.licenser", version.ref = "license" }
+
+kotlinKover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
+
+jandex = { id = "org.kordamp.gradle.jandex", version.ref = "jandex" }
+
+quarkus = { id = "io.quarkus", version.ref = "quarkus" }
+jib = { id = "com.google.cloud.tools.jib", version.ref = "jib" }
+serenity = { id = "net.serenity-bdd.serenity-gradle-plugin", version.ref = "serenity" }

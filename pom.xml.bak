@@ -63,8 +63,8 @@
 
 
 	<modules>
-		<module>wsdl</module>
-		<module>service</module>
+		<!--<module>wsdl</module>-->
+		<!--<module>service</module>-->
 	</modules>
 
 	<build>
