@@ -1,11 +1,11 @@
-/****************************************************************************
+/*
  * Copyright (c) 2021 Federal Office for Information Security (BSI), ecsec GmbH
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -13,20 +13,29 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  *
- ***************************************************************************/
+ */
 
+package tresor.trans.service.client
 
-
-package tresor.trans.service.client;
+import jakarta.xml.bind.annotation.XmlAccessType
+import jakarta.xml.bind.annotation.XmlAccessorType
+import jakarta.xml.bind.annotation.XmlSchemaType
+import jakarta.xml.bind.annotation.XmlType
+import jakarta.xml.bind.annotation.XmlValue
 
 /**
  *
- * @author Florian Otto
+ * @author Tobias Wich
  */
-public class TresorTransClientConfigException extends Exception {
-
-	public TresorTransClientConfigException(Exception ex) {
-		super(ex);
-	}
-
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(
+	name = "IdentifierType",
+	propOrder = [
+		"token",
+	],
+)
+class SoapTokenAuthHeader {
+	@XmlValue
+	@XmlSchemaType(name = "token")
+	var token: String? = null
 }
