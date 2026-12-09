@@ -5,7 +5,7 @@ quarkus = "3.40.2"
 java-toolchain = "25"
 java-target = "25"
 
-kotlin = "2.4.0"
+kotlin = "2.5.0"
 kotlin-coroutines = "1.10.2"
 kotlin-time = "0.8.0"
 
