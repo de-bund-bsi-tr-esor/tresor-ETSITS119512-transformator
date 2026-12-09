@@ -1,5 +1,5 @@
 [versions]
-quarkus = "3.33.2.1"
+quarkus = "3.40.2"
 
 # used in build scripts, don't remove
 java-toolchain = "25"
