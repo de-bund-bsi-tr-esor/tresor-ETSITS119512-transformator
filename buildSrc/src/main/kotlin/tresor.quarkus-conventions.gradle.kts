@@ -61,6 +61,7 @@ allOpen {
 	annotation("jakarta.persistence.Entity")
 	annotation("jakarta.persistence.Embeddable")
 	annotation("jakarta.ws.rs.Path")
+	annotation("jakarta.jws.WebService")
 	annotation("jakarta.enterprise.context.ApplicationScoped")
 	annotation("io.quarkus.test.junit.QuarkusTest")
 	annotation("io.quarkus.test.junit.QuarkusIntegrationTest")
