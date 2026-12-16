@@ -1,6 +1,7 @@
-#!/bin/sh
+#!/usr/bin/env sh
 
-REGISTRY=public.docker.ecsec.de
+export QUARKUS_CONTAINER_IMAGE_REGISTRY="${REGISTRY:-ghcr.io}"
+export QUARKUS_CONTAINER_IMAGE_TAG="${VERSION:-latest-dev}"
 
 # build artifact
-mvn clean install -Dquarkus.container-image.registry=$REGISTRY -Dquarkus.container-image.push=true
+./gradlew :service:assemble -Dquarkus.container-image.build=true -Dquarkus.container-image.push=true
